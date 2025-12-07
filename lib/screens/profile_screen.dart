@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myapp/utils/app_gradients.dart';
@@ -7,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+// ignore: depend_on_referenced_packages
 import 'package:path/path.dart' as path;
 
 class ProfileScreen extends StatefulWidget {
@@ -23,6 +23,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _emailController = TextEditingController();
   String _userEmail = '';
   String? _profileImagePath;
+  List<String> _selectedGenres = [];
+
+  final List<String> _genres = [
+    'Fiction',
+    'Non-Fiction',
+    'Science Fiction',
+    'Fantasy',
+    'Mystery',
+    'Thriller',
+    'Romance',
+    'Horror',
+    'Historical Fiction',
+    'Biography',
+    'Autobiography',
+    'Poetry',
+    'Self-Help',
+    'Business',
+    'Science',
+  ];
 
   @override
   void initState() {
@@ -45,6 +64,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           _emailController.text = user['email'];
           setState(() {
             _profileImagePath = user['profileImagePath'];
+            _selectedGenres = List<String>.from(user['genres'] ?? []);
           });
           break;
         }
@@ -118,6 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         if (user['email'] == _userEmail) {
           user['username'] = newUsername;
           user['email'] = newEmail;
+          user['genres'] = _selectedGenres;
         }
         return jsonEncode(user);
       }).toList();
@@ -230,6 +251,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }
                     return null;
                   },
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Favorite Genres',
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8.0,
+                  runSpacing: 4.0,
+                  children: _genres.map((genre) {
+                    final isSelected = _selectedGenres.contains(genre);
+                    return FilterChip(
+                      label: Text(genre),
+                      selected: isSelected,
+                      onSelected: (selected) {
+                        setState(() {
+                          if (selected) {
+                            _selectedGenres.add(genre);
+                          } else {
+                            _selectedGenres.remove(genre);
+                          }
+                        });
+                      },
+                      backgroundColor: isSelected ? const Color(0xFF009688) : Colors.grey[800],
+                      labelStyle: const TextStyle(color: Colors.white),
+                      selectedColor: const Color(0xFF009688),
+                      checkmarkColor: Colors.white,
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: 40),
                 ElevatedButton(

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:myapp/utils/app_gradients.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import 'dart:io';
 
 class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
@@ -15,6 +16,7 @@ class AppDrawer extends StatefulWidget {
 class _AppDrawerState extends State<AppDrawer> {
   String _username = 'Guest';
   String _email = '';
+  String? _profileImagePath;
 
   @override
   void initState() {
@@ -33,6 +35,7 @@ class _AppDrawerState extends State<AppDrawer> {
           setState(() {
             _username = user['username'];
             _email = user['email'];
+            _profileImagePath = user['profileImagePath'];
           });
           break;
         }
@@ -54,9 +57,10 @@ class _AppDrawerState extends State<AppDrawer> {
               height: 200,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: const NetworkImage(
-                    'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-                  ),
+                  image: _profileImagePath != null
+                      ? FileImage(File(_profileImagePath!))
+                      : const AssetImage('assets/images/Library.jpg')
+                          as ImageProvider,
                   fit: BoxFit.cover,
                   colorFilter: ColorFilter.mode(
                     // ignore: deprecated_member_use
@@ -91,24 +95,27 @@ class _AppDrawerState extends State<AppDrawer> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.book, color: Color(0xFF009688)),
-              title: const Text('My Shelf', style: TextStyle(color: Colors.white)),
-              onTap: () {
-                context.go('/shelf');
-              },
-            ),
-            ListTile(
               leading: const Icon(Icons.person, color: Color(0xFF009688)),
               title: const Text('My Profile', style: TextStyle(color: Colors.white)),
               onTap: () {
-                context.go('/profile');
+                Navigator.pop(context);
+                context.push('/my-profile');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.local_library, color: Color(0xFF009688)),
+              title: const Text('My Shelf', style: TextStyle(color: Colors.white)),
+              onTap: () {
+                Navigator.pop(context);
+                context.push('/my-shelf');
               },
             ),
             ListTile(
               leading: const Icon(Icons.settings, color: Color(0xFF009688)),
               title: const Text('Settings', style: TextStyle(color: Colors.white)),
               onTap: () {
-                context.go('/settings');
+                Navigator.pop(context);
+                context.push('/settings');
               },
             ),
           ],

@@ -1,77 +1,59 @@
-# ReadSphere App Blueprint
+# ReadSphere Blueprint
 
 ## Overview
 
-ReadSphere is a mobile application for book lovers to discover, review, and share recommendations. It features a modern, clean UI with a distinct teal gradient theme.
+ReadSphere is a mobile application designed for book lovers. It allows users to discover new books, track their reading progress, and personalize their experience.
 
-## Style, Design, and Features
+## Style and Design
 
-### Initial Version
+*   **Theme:** Dark theme with teal accents.
+*   **Gradients:** A consistent gradient is used throughout the app for backgrounds.
+*   **Typography:** Clear and readable fonts are used for all text.
+*   **Icons:** Material Design icons are used for navigation and actions.
 
-*   **Theme:**
-    *   Dark teal to lighter teal gradient background (`#002e2e` to `#00665f`).
-    *   Dark green accents for icons, buttons, and overlays.
-    *   Consistent and readable typography.
-*   **Screens:**
-    *   **Splash Screen:** Fades in the app name "ReadSphere".
-    *   **Sign In Screen:** Email and password fields, with a "Sign Up" option.
-    *   **Sign Up Screen:** Username, email, and password fields.
-    *   **Home Screen:**
-        *   Top bar with a burger menu, search, and filter icons.
-        *   Horizontally scrolling "Popular Books" section with large cards.
-        *   Vertically scrolling "Other Books" section with smaller cards.
-    *   **Burger Menu (Drawer):** Navigation to "My Shelf", "My Profile", "Favorites", "Settings", and "Notifications".
-    *   **My Shelf Screen:** Displays a list of the user's favorited books.
-    *   **My Profile Screen:** Allows users to view and edit their profile information.
-    *   **Settings Screen:** Options to change the password and log out.
-*   **Functionality:**
-    *   User authentication (sign in/sign up).
-    *   Persistent user accounts.
-    *   Ability to favorite books.
-    *   Live updates for the "My Shelf" screen.
-    *   Responsive UI for different screen sizes.
+## Features
+
+### User Authentication
+
+*   **Sign Up:** Users can create a new account with a username, email, and password.
+*   **Sign In:** Existing users can sign in with their email and password.
+*   **Persistent Login:** The app remembers the logged-in user, so they don't have to sign in every time.
+
+### Book Discovery
+
+*   **Popular Books:** The home screen displays a list of popular books.
+*   **Other Books:** The home screen also displays a list of other books.
+*   **Book Details:** Users can tap on a book to view its details, including the cover, author, rating, and description.
+
+### Personalization
+
+*   **Profile:** Users can view and update their profile information, including their username, a bio, and their favorite genres.
+*   **Profile Image:** Users can upload a profile image from their device's gallery. This image is displayed in the menu header.
+*   **Favorite Books:** Users can mark books as favorites. These books are saved to their account and can be viewed on the "My Shelf" screen. The first three favorite books are also displayed on the user's profile.
+*   **Favorite Genres:** Users can now select multiple favorite genres from a chip-based selection system on the profile screen.
+
+### Rating and Reviews
+
+*   **Add a Review:** Users can add a review to a book, including a star rating and a written comment.
+*   **View Reviews:** The book details screen displays a table of all the reviews for that book.
+*   **Persistent Reviews:** Reviews are saved to the user's account and persist between sessions.
+*   **Dynamic Ratings:** The overall rating of a book is now affected by user reviews. If a book has no reviews, it will display its initial rating. The Sherlock Holmes books have an initial rating of 5.0.
+
+## Navigation
+
+*   **Drawer Menu:** The app has a drawer menu for navigating between the main screens.
+*   **Routing:** The `go_router` package is used for navigation.
 
 ## Current Plan
 
-### Phase 1: Project Setup and Core UI
+This section outlines the plan for the current requested change.
 
-1.  **Initialize Project:** Set up the basic Flutter project structure.
-2.  **Add Dependencies:** Include `google_fonts`, `provider`, and `go_router` in `pubspec.yaml`.
-3.  **Create Blueprint:** Create this `blueprint.md` file.
-4.  **Theming:**
-    *   Create a `theme.dart` file to define the app's `ThemeData`, including the color scheme and text styles.
-    *   Create a `gradient_container.dart` widget for the consistent background.
-5.  **Routing:**
-    *   Set up `go_router` with routes for all the screens.
-6.  **Create Screen Files:** Create empty `StatefulWidget` or `StatelessWidget` files for all the required screens.
-7.  **Implement Splash Screen:** Create the splash screen with the "ReadSphere" text and fade-in animation.
-8.  **Implement Auth Screens:**
-    *   Build the UI for the Sign In and Sign Up screens.
-    *   Add form validation.
-9.  **Implement Home Screen:**
-    *   Build the layout with the top bar, "Popular Books" section, and "Other Books" section.
-    *   Use mock data for the books.
-10. **Implement Drawer:** Create the navigation drawer.
-11. **Implement Other Screens:** Build the basic UI for "My Shelf", "My Profile", and "Settings".
+### Improved Genre Selection
 
-### Phase 2: Functionality and Data Persistence
-
-1.  **Authentication Logic:**
-    *   Use `shared_preferences` to store and retrieve user data.
-    *   Implement the sign-in and sign-up logic.
-2.  **State Management:**
-    *   Use `provider` to manage the authenticated user's state.
-    *   Use `provider` to manage the list of favorite books.
-3.  **"My Shelf" Functionality:**
-    *   Connect the "My Shelf" screen to the favorites list in the provider.
-    *   Implement the ability to add/remove books from favorites.
-4.  **Profile and Settings Functionality:**
-    *   Implement the logic for updating user information and changing the password.
-    *   Implement the logout functionality.
-
-### Phase 3: Refinement and Testing
-
-1.  **Animations:** Add smooth transitions between screens.
-2.  **Responsiveness:** Ensure the app looks good on different screen sizes.
-3.  **Error Handling:** Implement robust error handling for authentication and data fetching.
-4.  **Final Touches:** Remove the debug banner and polish the UI.
+*   **Goal:** Replace the multi-select dropdown for genres with a more intuitive chip-based selection system.
+*   **Steps:**
+    1.  **Remove `multi_select_flutter`:**
+        *   The `multi_select_flutter` package was removed from the project.
+    2.  **Implement Chip-Based Selection:**
+        *   The `profile_screen.dart` file was modified to use `FilterChip` widgets for genre selection.
+        *   Users can now tap on a genre to select or deselect it.

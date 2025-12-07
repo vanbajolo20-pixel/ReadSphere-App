@@ -207,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 330,
+            height: 280, // Adjusted height
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: bookProvider.popularBooks.length,
@@ -256,10 +256,10 @@ class PopularBookCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        context.push('/book_details', extra: book);
+        context.push('/book-details', extra: book);
       },
       child: Container(
-        width: 220,
+        width: 180, // Adjusted width
         margin: const EdgeInsets.symmetric(horizontal: 10.0),
         child: Column(
           children: [
@@ -272,6 +272,7 @@ class PopularBookCard extends StatelessWidget {
                       book.coverUrl,
                       fit: BoxFit.cover,
                       width: double.infinity,
+                      height: double.infinity,
                        errorBuilder: (context, error, stackTrace) => const Icon(Icons.image_not_supported, size: 40, color: Colors.white70),
                     ),
                   ),
@@ -337,7 +338,7 @@ class OtherBookCard extends StatelessWidget {
     final bookProvider = Provider.of<BookProvider>(context);
     return GestureDetector(
       onTap: () {
-        context.push('/book_details', extra: book);
+        context.push('/book-details', extra: book);
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
@@ -349,7 +350,7 @@ class OtherBookCard extends StatelessWidget {
                 book.coverUrl,
                 width: 80,
                 height: 120,
-                fit: BoxFit.cover,
+                fit: BoxFit.fill,
                 errorBuilder: (context, error, stackTrace) => const Icon(Icons.image_not_supported, size: 40, color: Colors.white70),
               ),
             ),
